@@ -19,7 +19,7 @@ func (t *CommonToken) Expire() bool {
 		return true
 	}
 
-	return t.StartTime.Add(time.Duration(t.ExpireIn) * time.Second).After(time.Now())
+	return t.StartTime.Add(time.Duration(t.ExpireIn) * time.Second).Before(time.Now())
 }
 
 type DefaultCredential struct {
